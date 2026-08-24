@@ -1,0 +1,11 @@
+Feature,Mean_Abs_SHAP,Importance_Rank
+PM10_roll_mean_24,10.416126,1
+AQI_operational_roll_mean_24,9.385718,2
+O3_roll_mean_12,6.861968,3
+PM10_roll_mean_72,5.6114845,4
+PM10,3.5246992,5
+O3_roll_mean_72,2.3971045,6
+AQI_operational_roll_min_12,2.1007948,7
+NO2_roll_mean_6,1.6905594,8
+Temperature,1.478218,9
+PM10_lag_6,1.3738995,10

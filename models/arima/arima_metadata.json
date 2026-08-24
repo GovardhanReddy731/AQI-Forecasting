@@ -1,0 +1,9 @@
+{
+  "best_order": [
+    2,
+    1,
+    1
+  ],
+  "train_samples": 2500,
+  "last_train_timestamp": "2025-06-14 10:00:00+00:00"
+}

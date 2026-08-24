@@ -1,0 +1,14 @@
+Station,Composite_Score,Temporal_Coverage_%,Missingness_%,Criteria_Pollutants,Weather_Params,Has_PM2.5,Has_PM10,Has_NH3,Has_Pb,Longest_Valid_Block_Hours,Total_Records
+blr-kasturi-nagar-kspcb-2024-25,90.15,400.01,21.89,7,4,True,True,True,False,4598,70177
+blr-btm-layout-cpcb-2024-25,89.41,363.91,24.85,7,4,True,True,True,False,3486,63845
+blr-jigani-kspcb-2024-25,88.02,400.01,30.44,7,4,True,True,True,False,822,70177
+blr-shivapura_peenya-kspcb-2024-25,85.88,400.01,39.0,7,4,True,True,True,False,2122,70177
+blr-hombegowda-nagar-kspcb-2024-25,85.66,394.25,39.84,7,4,True,True,True,False,5950,69167
+blr-peenya-cpcb-2024-25,85.64,373.1,39.94,7,4,True,True,True,False,2874,65456
+blr-bapuji-nagar-kspcb-2024-25,85.52,394.46,40.43,7,4,True,True,True,False,1741,64195
+blr-silk-board-kspcb-2024-25,85.48,400.01,40.58,7,4,True,True,True,False,2975,70177
+blr-jayanagar-5th-block-kspcb-2024-25,85.17,380.68,41.83,7,4,True,True,True,False,3476,66786
+blr-rvce-mailasandra-kspcb-2024-25,82.47,400.01,35.12,6,4,True,True,True,False,652,70177
+blr-hebbal-kspcb-2024-25,80.83,387.37,59.16,7,4,True,True,True,False,3147,67961
+blr-sanegurava-halli-kspcb-2024-25,67.16,379.55,61.36,4,4,True,True,True,False,5262,66589
+blr-city-railway-station-kspcb-2024-25,63.69,291.68,75.24,4,4,True,True,True,False,21341,51173

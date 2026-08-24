@@ -1,0 +1,74 @@
+{
+  "h1": {
+    "coefficients": {
+      "ARIMA": -0.0,
+      "XGBoost": 0.6738,
+      "LSTM": 0.0479,
+      "TFT": 0.0
+    },
+    "intercept": 15.2786
+  },
+  "h3": {
+    "coefficients": {
+      "ARIMA": -0.0345,
+      "XGBoost": 0.453,
+      "LSTM": 0.053,
+      "TFT": -0.0726
+    },
+    "intercept": 35.2436
+  },
+  "h6": {
+    "coefficients": {
+      "ARIMA": 0.0703,
+      "XGBoost": 0.799,
+      "LSTM": 0.0181,
+      "TFT": -0.1028
+    },
+    "intercept": 11.2196
+  },
+  "h12": {
+    "coefficients": {
+      "ARIMA": 0.065,
+      "XGBoost": 0.5873,
+      "LSTM": 0.042,
+      "TFT": 0.0
+    },
+    "intercept": 13.4733
+  },
+  "h24": {
+    "coefficients": {
+      "ARIMA": 0.3431,
+      "XGBoost": 0.1474,
+      "LSTM": 0.0837,
+      "TFT": 0.0
+    },
+    "intercept": 17.4096
+  },
+  "h48": {
+    "coefficients": {
+      "ARIMA": -1.2474,
+      "XGBoost": 0.6058,
+      "LSTM": 0.0477,
+      "TFT": -0.5425
+    },
+    "intercept": 158.4304
+  },
+  "h72": {
+    "coefficients": {
+      "ARIMA": 1.8014,
+      "XGBoost": 0.6567,
+      "LSTM": 0.0884,
+      "TFT": -0.0302
+    },
+    "intercept": -124.2998
+  },
+  "h168": {
+    "coefficients": {
+      "ARIMA": 0.205,
+      "XGBoost": -0.1087,
+      "LSTM": 0.0,
+      "TFT": -0.7062
+    },
+    "intercept": 113.3832
+  }
+}

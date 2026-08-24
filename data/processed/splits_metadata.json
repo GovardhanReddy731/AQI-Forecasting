@@ -1,0 +1,112 @@
+{
+  "splits": {
+    "train": {
+      "samples": 7473,
+      "percentage": 69.99,
+      "start_time": "2024-01-04 00:00:00+00:00",
+      "end_time": "2025-06-14 10:00:00+00:00"
+    },
+    "val": {
+      "samples": 1602,
+      "percentage": 15.0,
+      "start_time": "2025-06-14 11:00:00+00:00",
+      "end_time": "2025-09-15 09:00:00+00:00"
+    },
+    "test": {
+      "samples": 1602,
+      "percentage": 15.0,
+      "start_time": "2025-09-15 10:00:00+00:00",
+      "end_time": "2025-12-31 23:00:00+00:00"
+    }
+  },
+  "horizons": {
+    "h1": {
+      "horizon_hours": 1,
+      "samples": 10665,
+      "features_count": 314,
+      "start_time": "2024-01-04 00:00:00+00:00",
+      "end_time": "2025-12-31 22:00:00+00:00",
+      "mean_target_aqi": 79.94,
+      "std_target_aqi": 49.89,
+      "min_target_aqi": 22.2,
+      "max_target_aqi": 500.0
+    },
+    "h3": {
+      "horizon_hours": 3,
+      "samples": 10641,
+      "features_count": 314,
+      "start_time": "2024-01-04 00:00:00+00:00",
+      "end_time": "2025-12-31 20:00:00+00:00",
+      "mean_target_aqi": 79.67,
+      "std_target_aqi": 49.14,
+      "min_target_aqi": 22.2,
+      "max_target_aqi": 500.0
+    },
+    "h6": {
+      "horizon_hours": 6,
+      "samples": 10604,
+      "features_count": 314,
+      "start_time": "2024-01-04 00:00:00+00:00",
+      "end_time": "2025-12-31 17:00:00+00:00",
+      "mean_target_aqi": 79.54,
+      "std_target_aqi": 48.83,
+      "min_target_aqi": 22.2,
+      "max_target_aqi": 500.0
+    },
+    "h12": {
+      "horizon_hours": 12,
+      "samples": 10537,
+      "features_count": 314,
+      "start_time": "2024-01-04 00:00:00+00:00",
+      "end_time": "2025-12-31 11:00:00+00:00",
+      "mean_target_aqi": 79.36,
+      "std_target_aqi": 48.64,
+      "min_target_aqi": 22.2,
+      "max_target_aqi": 500.0
+    },
+    "h24": {
+      "horizon_hours": 24,
+      "samples": 10434,
+      "features_count": 314,
+      "start_time": "2024-01-04 00:00:00+00:00",
+      "end_time": "2025-12-30 23:00:00+00:00",
+      "mean_target_aqi": 79.97,
+      "std_target_aqi": 50.37,
+      "min_target_aqi": 22.2,
+      "max_target_aqi": 500.0
+    },
+    "h48": {
+      "horizon_hours": 48,
+      "samples": 10328,
+      "features_count": 314,
+      "start_time": "2024-01-04 00:00:00+00:00",
+      "end_time": "2025-12-29 23:00:00+00:00",
+      "mean_target_aqi": 79.89,
+      "std_target_aqi": 50.58,
+      "min_target_aqi": 21.4,
+      "max_target_aqi": 500.0
+    },
+    "h72": {
+      "horizon_hours": 72,
+      "samples": 10263,
+      "features_count": 314,
+      "start_time": "2024-01-04 00:00:00+00:00",
+      "end_time": "2025-12-28 23:00:00+00:00",
+      "mean_target_aqi": 80.07,
+      "std_target_aqi": 51.65,
+      "min_target_aqi": 21.4,
+      "max_target_aqi": 500.0
+    },
+    "h168": {
+      "horizon_hours": 168,
+      "samples": 10089,
+      "features_count": 314,
+      "start_time": "2024-01-04 00:00:00+00:00",
+      "end_time": "2025-12-24 23:00:00+00:00",
+      "mean_target_aqi": 79.9,
+      "std_target_aqi": 51.42,
+      "min_target_aqi": 21.4,
+      "max_target_aqi": 500.0
+    }
+  }
+}

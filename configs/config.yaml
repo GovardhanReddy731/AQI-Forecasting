@@ -1,0 +1,194 @@
+project:
+  name: "AQI-Forecasting"
+  title: "An Explainable Ensemble AI Framework for Air Quality Index Forecasting with Health Risk Classification and Anomaly Detection"
+  version: "1.0.0"
+  target_city: "Bengaluru"
+  timezone: "Asia/Kolkata"
+
+paths:
+  raw_data_dir: "data/raw/"
+  interim_data_dir: "data/interim/"
+  processed_data_dir: "data/processed/"
+  external_data_dir: "data/external/"
+  models_dir: "models/"
+  results_metrics_dir: "results/metrics/"
+  results_predictions_dir: "results/predictions/"
+  results_plots_dir: "results/plots/"
+  results_explanations_dir: "results/explanations/"
+
+candidate_stations:
+  - name: "BTM Layout, Bengaluru - CPCB"
+    code: "ka001"
+  - name: "Silk Board, Bengaluru - CPCB"
+    code: "ka002"
+  - name: "Saneguruvanahalli, Bengaluru - KSPCB"
+    code: "ka003"
+  - name: "City Railway Station, Bengaluru - CPCB"
+    code: "ka004"
+  - name: "Hebbal, Bengaluru - CPCB"
+    code: "ka005"
+  - name: "Jayanagar 5th Block, Bengaluru - KSPCB"
+    code: "ka006"
+  - name: "Peenya, Bengaluru - CPCB"
+    code: "ka007"
+  - name: "BWSSB Kadabeesanahalli, Bengaluru - CPCB"
+    code: "ka008"
+
+variables:
+  criteria_pollutants:
+    - "PM2.5"
+    - "PM10"
+    - "NO2"
+    - "SO2"
+    - "CO"
+    - "O3"
+    - "NH3"
+    - "Pb" # Optional, documented if unavailable
+  meteorological:
+    - "Temperature"
+    - "RH"
+    - "WS"
+    - "WD"
+  targets:
+    primary: "AQI_operational" # Continuous operational hourly target
+    official_cpcb: "AQI_cpcb_official" # Official CPCB ground truth index
+
+cpcb_standards:
+  averaging_hours:
+    PM2.5: 24
+    PM10: 24
+    NO2: 24
+    SO2: 24
+    NH3: 24
+    Pb: 24
+    CO: 8
+    O3: 8
+  min_pollutants_required: 3
+  mandatory_pollutants: ["PM2.5", "PM10"] # At least one PM required
+  breakpoints:
+    # Format: [Good(0-50), Satisfactory(51-100), Moderate(101-200), Poor(201-300), Very Poor(301-400), Severe(401-500)]
+    AQI: [[0, 50], [51, 100], [101, 200], [201, 300], [301, 400], [401, 500]]
+    PM2.5: [[0, 30], [31, 60], [61, 90], [91, 120], [121, 250], [251, 500]]
+    PM10: [[0, 50], [51, 100], [101, 250], [251, 350], [351, 430], [431, 600]]
+    NO2: [[0, 40], [41, 80], [81, 180], [181, 280], [281, 400], [401, 600]]
+    SO2: [[0, 40], [41, 80], [81, 380], [381, 800], [801, 1600], [1601, 2000]]
+    CO: [[0, 1.0], [1.1, 2.0], [2.1, 10.0], [10.1, 17.0], [17.1, 34.0], [34.1, 50.0]]
+    O3: [[0, 50], [51, 100], [101, 168], [169, 208], [209, 748], [749, 1000]]
+    NH3: [[0, 200], [201, 400], [401, 800], [801, 1200], [1201, 1800], [1801, 2500]]
+    Pb: [[0, 0.5], [0.51, 1.0], [1.1, 2.0], [2.1, 3.0], [3.1, 3.5], [3.6, 5.0]]
+
+forecasting:
+  horizons: [1, 3, 6, 12, 24, 48, 72, 168] # In hours (168h = 7 days)
+  input_sequence_length: 72 # 72 hours lookback window (t, t-1, ... t-71)
+  data_split:
+    train_ratio: 0.70
+    val_ratio: 0.15
+    test_ratio: 0.15
+  feature_engineering:
+    lags: [1, 2, 3, 6, 12, 24, 48, 72]
+    rolling_windows: [6, 12, 24, 72] # Strictly backward-looking
+    rolling_stats: ["mean", "std", "min", "max"]
+    cyclical_features: ["hour", "dayofweek", "month", "dayofyear"]
+
+models:
+  naive:
+    persistence_lag: 1
+    seasonal_lag: 24
+  arima:
+    seasonal: true
+    m: 24
+    max_p: 3
+    max_q: 3
+    max_d: 1
+    max_P: 1
+    max_Q: 1
+    max_D: 1
+    stepwise: true
+  xgboost:
+    n_estimators: 300
+    max_depth: 6
+    learning_rate: 0.03
+    subsample: 0.8
+    colsample_bytree: 0.8
+    reg_alpha: 0.1
+    reg_lambda: 1.0
+    random_state: 42
+  lstm:
+    input_size: null # Inferred from feature dimension
+    hidden_size: 128
+    num_layers: 2 # Causal multi-layer unidirectional LSTM
+    dropout: 0.2
+    mc_dropout_samples: 100 # Stochastic forward passes for uncertainty
+    learning_rate: 0.001
+    batch_size: 64
+    epochs: 40
+    early_stopping_patience: 8
+  tft:
+    max_prediction_length: 168
+    max_encoder_length: 72
+    hidden_size: 64
+    attention_head_size: 4
+    dropout: 0.15
+    hidden_continuous_size: 32
+    loss_quantiles: [0.1, 0.5, 0.9]
+    learning_rate: 0.003
+    batch_size: 64
+    epochs: 35
+  ensemble:
+    meta_learner: "Ridge"
+    alpha: 1.0
+    positive_weights: false
+    fit_intercept: true
+
+anomaly_detection:
+  isolation_forest:
+    n_estimators: 150
+    contamination: 0.03
+    random_state: 42
+  rules:
+    pm_ratio_min: 0.10
+    pm_ratio_max: 0.98
+    pm25_single_step_spike: 250.0 # ug/m3 in 1 hour
+    stuck_flatline_hours: 6
+    stagnation_wind_speed: 1.5 # m/s
+    ventilation_wind_speed: 6.0 # m/s
+
+explainability:
+  shap:
+    background_samples: 100
+    test_samples: 200
+  lime:
+    num_features: 10
+    num_samples: 500
+
+health_categories:
+  - name: "Good"
+    range: [0, 50]
+    color: "#00E400"
+    general_advice: "Air quality is considered satisfactory, and air pollution poses little or no risk."
+    sensitive_advice: "None. Safe for all outdoor and indoor activities."
+  - name: "Satisfactory"
+    range: [51, 100]
+    color: "#92D050"
+    general_advice: "Air quality is acceptable; minor breathing discomfort may occur for sensitive individuals."
+    sensitive_advice: "Extremely sensitive individuals should observe mild respiratory symptoms during heavy exertion."
+  - name: "Moderate"
+    range: [101, 200]
+    color: "#FFFF00"
+    general_advice: "May cause breathing discomfort to people with lung disease, asthma, or heart conditions."
+    sensitive_advice: "People with respiratory or cardiac conditions should consider reducing prolonged outdoor exertion."
+  - name: "Poor"
+    range: [201, 300]
+    color: "#FF7E00"
+    general_advice: "May cause breathing discomfort to most people on prolonged exposure."
+    sensitive_advice: "Sensitive groups should avoid prolonged outdoor exertion; consider wearing protective particulate masks."
+  - name: "Very Poor"
+    range: [301, 400]
+    color: "#FF0000"
+    general_advice: "May cause respiratory illness on prolonged exposure. Significant physical effect on all populations."
+    sensitive_advice: "Sensitive groups should remain indoors and keep physical activity levels low."
+  - name: "Severe"
+    range: [401, 500]
+    color: "#7E0023"
+    general_advice: "Affects healthy people and seriously impacts those with existing respiratory or cardiac diseases."
+    sensitive_advice: "All individuals should avoid outdoor exertion, remain indoors, and use indoor air filtration."
